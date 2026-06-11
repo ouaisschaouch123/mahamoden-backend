@@ -22,8 +22,9 @@ class NewsletterSubscriber
     #[ORM\Column]
     private ?\DateTimeImmutable $subscribedAt = null;
 
-    #[ORM\OneToOne(mappedBy: 'newsletterSubscriber', cascade: ['persist', 'remove'])]
-    private ?User $user = null;
+   #[ORM\OneToOne(inversedBy: 'newsletterSubscriber')]
+#[ORM\JoinColumn(nullable: true)]
+private ?User $user = null;
 
     public function getId(): ?int
     {

@@ -72,8 +72,8 @@ class User
     #[ORM\OneToOne(inversedBy: 'user', cascade: ['persist', 'remove'])]
     private ?Cart $cart = null;
 
-    #[ORM\OneToOne(inversedBy: 'user', cascade: ['persist', 'remove'])]
-    private ?NewsletterSubscriber $newsletterSubscriber = null;
+    #[ORM\OneToOne(mappedBy: 'user', cascade: ['persist', 'remove'])]
+private ?NewsletterSubscriber $newsletterSubscriber = null;
 
     /**
      * @var Collection<int, OrderReturn>

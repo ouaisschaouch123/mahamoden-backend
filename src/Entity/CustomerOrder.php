@@ -49,7 +49,7 @@ class CustomerOrder
     private Collection $returns;
 
     #[ORM\ManyToOne(inversedBy: 'orders')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true)]
     private ?Carrier $carrier = null;
 
     #[ORM\ManyToOne(inversedBy: 'orders')]
